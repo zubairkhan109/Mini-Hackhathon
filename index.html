@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaintainIQ | AI-Powered Asset Tracking & Maintenance</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- QR Code Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body class="light-theme">
+    <!-- Background elements for visual premium feel -->
+    <div class="blob-bg blob-1"></div>
+    <div class="blob-bg blob-2"></div>
+    <div class="blob-bg blob-3"></div>
+
+    <!-- MAIN LOGIN WRAPPER -->
+    <div id="login-container" class="page-container active-page">
+        <div class="login-card glass-panel">
+            <div class="login-header">
+                <img src="https://saylaniwelfare.com/static/media/logo_saylaniwelfare.22bf68db.png" alt="Saylani Logo" class="smit-logo" onerror="this.src='https://www.saylanimit.com/assets/logo-b94f1c50.png'; this.onerror=function(){this.src='https://seeklogo.com/images/S/saylani-welfare-international-trust-logo-67C4A51D14-seeklogo.com.png';}">
+                <h2>MaintainIQ</h2>
+                <p>AI-Powered Asset & Maintenance Platform</p>
+                <div class="smit-badge">Saylani Mass IT Training (SMIT)</div>
+            </div>
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Select Portal / Role</label>
+                    <div class="role-selector-grid">
+                        <label class="role-option active">
+                            <input type="radio" name="role" value="admin" checked>
+                            <i class="fa-solid fa-user-shield"></i>
+                            <span>Admin</span>
+                        </label>
+                        <label class="role-option">
+                            <input type="radio" name="role" value="technician">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                            <span>Technician</span>
+                        </label>
+                        <label class="role-option">
+                            <input type="radio" name="role" value="reporter">
+                            <i class="fa-solid fa-qrcode"></i>
+                            <span>Reporter</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="credentials-fields">
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" id="login-email" placeholder="admin@smit.com" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="login-password" placeholder="••••••••" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="login-error" class="error-msg hide">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Invalid credentials. Please try again.
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="login-submit-btn">
+                    <span>Enter Portal</span>
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                </button>
+            </form>
+            
+            <div class="login-footer">
+                <p>Testing Credentials:</p>
+                <ul>
+                    <li><strong>Admin:</strong> admin@smit.com / admin123</li>
+                    <li><strong>Technician:</strong> tech@smit.com / tech123</li>
+                    <li><strong>Reporter:</strong> Select role and click Enter</li>
+                </ul>
+                <p class="mt-2">Don't have an account? <a href="#" id="show-signup-link" class="text-primary font-bold">Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIGNUP CONTAINER -->
+    <div id="signup-container" class="page-container">
+        <div class="login-card glass-panel">
+            <div class="login-header">
+                <img src="https://saylaniwelfare.com/static/media/logo_saylaniwelfare.22bf68db.png" alt="Saylani Logo" class="smit-logo" onerror="this.src='https://www.saylanimit.com/assets/logo-b94f1c50.png'; this.onerror=function(){this.src='https://seeklogo.com/images/S/saylani-welfare-international-trust-logo-67C4A51D14-seeklogo.com.png';}">
+                <h2>Create Account</h2>
+                <p>Join MaintainIQ Platform</p>
+                <div class="smit-badge">Saylani Mass IT Training (SMIT)</div>
+            </div>
+
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="signup-name" placeholder="e.g., Ali Khan" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-email">Email Address</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" id="signup-email" placeholder="you@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="signup-password" placeholder="Min 6 characters" required minlength="6">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Your Role</label>
+                    <div class="role-selector-grid">
+                        <label class="role-option active">
+                            <input type="radio" name="signup-role" value="admin" checked>
+                            <i class="fa-solid fa-user-shield"></i>
+                            <span>Admin</span>
+                        </label>
+                        <label class="role-option">
+                            <input type="radio" name="signup-role" value="technician">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                            <span>Technician</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="signup-error" class="error-msg hide">
+                    <i class="fa-solid fa-triangle-exclamation"></i> <span id="signup-error-text">Error</span>
+                </div>
+
+                <div id="signup-success" class="success-msg hide">
+                    <i class="fa-solid fa-circle-check"></i> Account created successfully! Redirecting...
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="signup-submit-btn">
+                    <span>Create Account</span>
+                    <i class="fa-solid fa-user-plus"></i>
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <p>Already have an account? <a href="#" id="show-login-link" class="text-primary font-bold">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP CONTAINER (HIDDEN UNTIL LOGIN) -->
+    <div id="app-container" class="hide">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="brand-logo-container">
+                        <img src="https://saylaniwelfare.com/static/media/logo_saylaniwelfare.22bf68db.png" alt="Saylani Logo" class="brand-logo" onerror="this.src='https://www.saylanimit.com/assets/logo-b94f1c50.png';">
+                    </div>
+                    <div>
+                        <h1>MaintainIQ</h1>
+                        <span class="sub-brand">SMIT Assets</span>
+                    </div>
+                </div>
+                <button id="sidebar-close-btn" class="mobile-only-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <div class="user-profile-badge">
+                <div class="avatar" id="user-avatar"><i class="fa-solid fa-user-gear"></i></div>
+                <div class="user-details">
+                    <h4 id="user-display-name">SMIT Administrator</h4>
+                    <p id="user-display-role">Super Admin</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <!-- Admin specific links -->
+                <div class="menu-section admin-only">
+                    <span class="menu-section-title">Operations</span>
+                    <a href="#" class="nav-item active" data-target="admin-dashboard">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="nav-item" data-target="admin-assets">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                        <span>Assets Directory</span>
+                    </a>
+                    <a href="#" class="nav-item" data-target="admin-issues">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span>Issues & Triage</span>
+                        <span class="badge badge-danger hide" id="issues-badge-count">0</span>
+                    </a>
+                    <a href="#" class="nav-item" data-target="admin-maintenance">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span>Schedules</span>
+                    </a>
+                    <a href="#" class="nav-item" data-target="admin-technicians">
+                        <i class="fa-solid fa-user-tie"></i>
+                        <span>Technicians</span>
+                    </a>
+                    <a href="#" class="nav-item" data-target="admin-analytics">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Analytics</span>
+                    </a>
+                </div>
+
+                <!-- Technician specific links -->
+                <div class="menu-section technician-only hide">
+                    <span class="menu-section-title">Technician Hub</span>
+                    <a href="#" class="nav-item active" data-target="tech-dashboard">
+                        <i class="fa-solid fa-list-check"></i>
+                        <span>My Work Queue</span>
+                        <span class="badge badge-warning hide" id="tech-badge-count">0</span>
+                    </a>
+                    <a href="#" class="nav-item" data-target="tech-completed">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Resolved Logs</span>
+                    </a>
+                </div>
+
+                <!-- Public Reporter simulator view link within app -->
+                <div class="menu-section">
+                    <span class="menu-section-title">Utilities</span>
+                    <a href="#" class="nav-item" data-target="reporter-view">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                        <span>Reporter Mobile Sim</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="theme-toggle-btn" class="btn btn-icon-only">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button id="logout-btn" class="btn btn-outline btn-block">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sign Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Topbar Header -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="sidebar-toggle-btn" class="sidebar-toggle"><i class="fa-solid fa-bars"></i></button>
+                    <h2 id="current-section-title">Dashboard Overview</h2>
+                </div>
+                <div class="topbar-right">
+                    <div class="smit-campus-select">
+                        <i class="fa-solid fa-building-user"></i>
+                        <select id="campus-filter-select">
+                            <option value="all">All SMIT Campuses</option>
+                            <option value="main">SMIT Main Campus</option>
+                            <option value="gulshan">SMIT Gulshan Campus</option>
+                            <option value="nazimabad">SMIT Nazimabad Campus</option>
+                        </select>
+                    </div>
+                    <div class="notifications-bell dropdown-trigger">
+                        <i class="fa-solid fa-bell"></i>
+                        <span class="bell-dot"></span>
+                        <div class="notifications-dropdown glass-panel hide">
+                            <h3>Campus Notifications</h3>
+                            <ul id="notifications-list">
+                                <li>
+                                    <span class="notif-time">Just Now</span>
+                                    <p>New issue reported: CCTV Camera 04 - Main Gate blur</p>
+                                </li>
+                                <li>
+                                    <span class="notif-time">30m ago</span>
+                                    <p>Tech Bilal resolved AC 02 - Audit Room leak</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="avatar-sm">
+                        <span id="avatar-letters">AD</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- SECTION CONTENT CONTAINER -->
+            <div class="content-wrapper">
+                
+                <!-- 1. ADMIN DASHBOARD SECTION -->
+                <section id="admin-dashboard" class="content-section active-section">
+                    <!-- Status Cards Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card glass-panel card-primary">
+                            <div class="stat-info">
+                                <h3>Total Assets</h3>
+                                <div class="number" id="stat-total-assets">20</div>
+                                <span class="trend text-success"><i class="fa-solid fa-circle"></i> Live Sync</span>
+                            </div>
+                            <div class="stat-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+                        </div>
+                        <div class="stat-card glass-panel card-success">
+                            <div class="stat-info">
+                                <h3>Operational</h3>
+                                <div class="number" id="stat-operational-assets">20</div>
+                                <span class="trend text-success"><i class="fa-solid fa-arrow-up"></i> 100% stable</span>
+                            </div>
+                            <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+                        </div>
+                        <div class="stat-card glass-panel card-warning">
+                            <div class="stat-info">
+                                <h3>In Maintenance</h3>
+                                <div class="number" id="stat-maintenance-assets">0</div>
+                                <span class="trend text-warning"><i class="fa-solid fa-arrows-spin"></i> Active repair</span>
+                            </div>
+                            <div class="stat-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                        </div>
+                        <div class="stat-card glass-panel card-danger">
+                            <div class="stat-info">
+                                <h3>Unresolved Issues</h3>
+                                <div class="number" id="stat-critical-issues">0</div>
+                                <span class="trend text-danger" id="stat-pending-issues-text">0 requires action</span>
+                            </div>
+                            <div class="stat-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Widgets -->
+                    <div class="widgets-grid">
+                        <!-- Left Panel: Recent Issues Triage -->
+                        <div class="widget-card glass-panel w-span-2">
+                            <div class="widget-header">
+                                <div>
+                                    <h3>Critical Issues Feed</h3>
+                                    <p>Moderate reported breakdowns and assign technicians</p>
+                                </div>
+                                <button class="btn btn-sm btn-outline" id="view-all-issues-dash-btn">View All</button>
+                            </div>
+                            <div class="table-container">
+                                <table class="custom-table" id="dashboard-issues-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Asset</th>
+                                            <th>Location</th>
+                                            <th>Problem</th>
+                                            <th>Priority</th>
+                                            <th>Date</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="dashboard-issues-list">
+                                        <!-- Dynamic JS Injection -->
+                                        <tr>
+                                            <td colspan="6" class="text-center text-muted py-4">No active issues. All assets are operational.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Campus Asset Distribution -->
+                        <div class="widget-card glass-panel">
+                            <div class="widget-header">
+                                <h3>Campus Status Breakdown</h3>
+                            </div>
+                            <div class="smit-donut-chart-container">
+                                <!-- Simulated SVG Donut Chart -->
+                                <svg class="donut-svg" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="40" class="donut-bg" />
+                                    <circle cx="50" cy="50" r="40" class="donut-segment donut-operational" stroke-dasharray="251.2 0" stroke-dashoffset="0" id="donut-segment-circle" />
+                                </svg>
+                                <div class="donut-center-text">
+                                    <span class="donut-number" id="donut-percent-num">100%</span>
+                                    <span class="donut-label">Healthy</span>
+                                </div>
+                            </div>
+                            <div class="chart-legend">
+                                <div class="legend-item"><span class="legend-dot dot-success"></span> Operational (<span id="legend-operational">20</span>)</div>
+                                <div class="legend-item"><span class="legend-dot dot-warning"></span> In Repair (<span id="legend-maintenance">0</span>)</div>
+                                <div class="legend-item"><span class="legend-dot dot-danger"></span> Faulty (<span id="legend-faulty">0</span>)</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. ASSETS DIRECTORY SECTION -->
+                <section id="admin-assets" class="content-section hide">
+                    <div class="section-actions-bar">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="asset-search-input" placeholder="Search by name, code, or location...">
+                        </div>
+                        <div class="filter-controls">
+                            <select id="asset-type-filter">
+                                <option value="all">All Types</option>
+                                <option value="cctv">CCTV Camera</option>
+                                <option value="hvac">Air Conditioner (AC)</option>
+                            </select>
+                            <select id="asset-status-filter">
+                                <option value="all">All Statuses</option>
+                                <option value="operational">Operational</option>
+                                <option value="maintenance">Maintenance</option>
+                                <option value="faulty">Faulty</option>
+                            </select>
+                            <button class="btn btn-primary" id="open-register-asset-modal-btn">
+                                <i class="fa-solid fa-plus"></i> Register Asset
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="asset-grid-view" id="assets-grid-container">
+                        <!-- Dynamically filled with cards containing asset specs and QR codes -->
+                    </div>
+                </section>
+
+                <!-- 3. ISSUES & ASSIGNMENT SECTION -->
+                <section id="admin-issues" class="content-section hide">
+                    <div class="issues-hub-layout">
+                        <!-- Issue Triage Queue -->
+                        <div class="issues-list-pane glass-panel">
+                            <div class="pane-header">
+                                <h3>Moderation & Assignment Queue</h3>
+                                <span class="badge badge-warning" id="pending-issues-pill">0 Pending</span>
+                            </div>
+                            <div class="issues-cards-container" id="admin-issues-cards-container">
+                                <!-- Dyn Injection -->
+                            </div>
+                        </div>
+
+                        <!-- Assignment Control Console -->
+                        <div class="assignment-pane glass-panel" id="assignment-pane-empty">
+                            <div class="empty-state">
+                                <i class="fa-solid fa-inbox"></i>
+                                <h4>Select an Issue to Assign</h4>
+                                <p>Click on any reported ticket from the list to review the AI diagnostics and assign a technician.</p>
+                            </div>
+                        </div>
+
+                        <div class="assignment-pane glass-panel hide" id="assignment-pane-active">
+                            <h3>Assign Technician & Set Priority</h3>
+                            <hr class="card-divider">
+                            <div class="issue-details-header">
+                                <h4 id="active-assign-title">AC Leaking in Room 102</h4>
+                                <div class="badge badge-danger" id="active-assign-priority">CRITICAL</div>
+                            </div>
+                            
+                            <div class="issue-specs-grid">
+                                <div><strong>Asset:</strong> <span id="active-assign-asset">AC 04</span></div>
+                                <div><strong>Location:</strong> <span id="active-assign-location">Gulshan Campus - Lab 2</span></div>
+                                <div><strong>Reported By:</strong> <span id="active-assign-reporter">Guest User</span></div>
+                                <div><strong>Date/Time:</strong> <span id="active-assign-date">2026-07-11 14:30</span></div>
+                            </div>
+
+                            <div class="ai-box">
+                                <div class="ai-title"><i class="fa-solid fa-microchip"></i> MaintainIQ AI Triage Assessment</div>
+                                <div class="ai-content">
+                                    <p><strong>Predicted Category:</strong> <span id="active-assign-ai-category" class="text-primary font-bold">HVAC Maintenance</span></p>
+                                    <p><strong>Initial Diagnosis:</strong> <span id="active-assign-ai-diagnosis">Water leakage detected. Recommend cleaning the drain pan and inspecting condensate line coils.</span></p>
+                                    <p><strong>Required Tools:</strong> <span id="active-assign-ai-tools" class="text-muted">Coil brush, cleaning chemical, drain pump.</span></p>
+                                </div>
+                            </div>
+
+                            <form id="assignment-action-form" class="mt-4">
+                                <input type="hidden" id="active-assign-issue-id">
+                                <div class="form-group">
+                                    <label for="assign-tech">Assign Technician</label>
+                                    <div class="input-with-icon">
+                                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                                        <select id="assign-tech" required>
+                                            <!-- Dynamically filled with technicians -->
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="assign-priority">Set Urgency Level</label>
+                                    <div class="input-with-icon">
+                                        <i class="fa-solid fa-circle-exclamation"></i>
+                                        <select id="assign-priority">
+                                            <option value="Low">Low (Preventative / Cosmetic)</option>
+                                            <option value="Medium">Medium (Operational Hazard)</option>
+                                            <option value="High">High (Immediate Action Required)</option>
+                                            <option value="Critical">Critical (System Downtime / Hazard)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="assign-admin-notes">Dispatch Instructions</label>
+                                    <textarea id="assign-admin-notes" rows="3" placeholder="Add specific guidance or instruction for the technician..."></textarea>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary btn-block">
+                                    <i class="fa-solid fa-paper-plane"></i> Dispatch Work Order
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. SCHEDULED MAINTENANCE SECTION -->
+                <section id="admin-maintenance" class="content-section hide">
+                    <div class="widgets-grid">
+                        <div class="widget-card glass-panel w-span-2">
+                            <div class="widget-header">
+                                <h3>Scheduled Preventative Maintenance</h3>
+                            </div>
+                            <div class="table-container">
+                                <table class="custom-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Asset</th>
+                                            <th>Campus</th>
+                                            <th>Type of Inspection</th>
+                                            <th>Frequency</th>
+                                            <th>Last Completed</th>
+                                            <th>Next Inspection</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="maintenance-schedule-list">
+                                        <!-- Pre-populated scheduling logic -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="widget-card glass-panel">
+                            <h3>Asset Health Score</h3>
+                            <div class="overall-health-score">
+                                <span class="score-number">94</span>
+                                <span class="score-label">Excellent (A)</span>
+                            </div>
+                            <p class="health-meta text-muted text-center">Based on mean time to repair (MTTR) and preventative checklist compliance across SMIT campuses.</p>
+                            
+                            <h4 class="mt-4">Campus Health Standing</h4>
+                            <div class="progress-bar-stack mt-2">
+                                <div class="progress-label"><span>SMIT Main Campus</span> <span>96%</span></div>
+                                <div class="progress-track"><div class="progress-bar" style="width: 96%; background: #2EC4B6;"></div></div>
+                            </div>
+                            <div class="progress-bar-stack mt-2">
+                                <div class="progress-label"><span>SMIT Gulshan Campus</span> <span>93%</span></div>
+                                <div class="progress-track"><div class="progress-bar" style="width: 93%; background: #2EC4B6;"></div></div>
+                            </div>
+                            <div class="progress-bar-stack mt-2">
+                                <div class="progress-label"><span>SMIT Nazimabad Campus</span> <span>90%</span></div>
+                                <div class="progress-track"><div class="progress-bar" style="width: 90%; background: #FF9F1C;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. TECHNICIANS SECTION -->
+                <section id="admin-technicians" class="content-section hide">
+                    <div class="technicians-grid" id="tech-list-container">
+                        <!-- Card blocks showing individual technician load, resolved counts, and active tickets -->
+                    </div>
+                </section>
+
+                <!-- 6. ANALYTICS SECTION -->
+                <section id="admin-analytics" class="content-section hide">
+                    <div class="stats-grid">
+                        <div class="stat-card glass-panel">
+                            <h3>Mean Time to Repair (MTTR)</h3>
+                            <div class="number">1.8 hrs</div>
+                            <span class="trend text-success"><i class="fa-solid fa-arrow-down"></i> 22% faster this week</span>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <h3>Preventative Tasks Done</h3>
+                            <div class="number">42 / 45</div>
+                            <span class="trend text-success"><i class="fa-solid fa-arrow-up"></i> 93.3% completion rate</span>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <h3>Maintenance Expenses</h3>
+                            <div class="number">PKR 18,500</div>
+                            <span class="trend text-warning">This month total</span>
+                        </div>
+                    </div>
+                    
+                    <div class="widgets-grid mt-4">
+                        <div class="widget-card glass-panel w-span-2">
+                            <h3>Issue Frequency Timeline</h3>
+                            <div class="analytics-chart-mock">
+                                <!-- CSS-based chart grid -->
+                                <div class="chart-bars">
+                                    <div class="chart-column"><div class="chart-bar" style="height: 40px;" data-val="4"></div><span>Jan</span></div>
+                                    <div class="chart-column"><div class="chart-bar" style="height: 60px;" data-val="6"></div><span>Feb</span></div>
+                                    <div class="chart-column"><div class="chart-bar" style="height: 80px;" data-val="8"></div><span>Mar</span></div>
+                                    <div class="chart-column"><div class="chart-bar" style="height: 30px;" data-val="3"></div><span>Apr</span></div>
+                                    <div class="chart-column"><div class="chart-bar" style="height: 20px;" data-val="2"></div><span>May</span></div>
+                                    <div class="chart-column"><div class="chart-bar" style="height: 50px;" data-val="5"></div><span>Jun</span></div>
+                                    <div class="chart-column"><div class="chart-bar-active" style="height: 90px;" data-val="9"></div><span>Jul</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="widget-card glass-panel">
+                            <h3>Most Common Diagnostics</h3>
+                            <ul class="diagnosis-lead-list">
+                                <li>
+                                    <span>AC Water Leaking</span>
+                                    <strong>40%</strong>
+                                </li>
+                                <li>
+                                    <span>CCTV Feed Interruption</span>
+                                    <strong>30%</strong>
+                                </li>
+                                <li>
+                                    <span>CCTV Lens Blurriness</span>
+                                    <strong>20%</strong>
+                                </li>
+                                <li>
+                                    <span>AC Filter Clogging</span>
+                                    <strong>10%</strong>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. TECHNICIAN WORK QUEUE SECTION -->
+                <section id="tech-dashboard" class="content-section hide">
+                    <div class="widgets-grid">
+                        <div class="widget-card glass-panel w-span-2">
+                            <div class="widget-header">
+                                <div>
+                                    <h3>My Dispatch Queue</h3>
+                                    <p>Select a work order from your assignments to begin inspection</p>
+                                </div>
+                            </div>
+                            
+                            <div class="tech-jobs-list" id="tech-jobs-container">
+                                <!-- Dynamic job queue injects here -->
+                            </div>
+                        </div>
+
+                        <div class="widget-card glass-panel" id="tech-action-panel-empty">
+                            <div class="empty-state">
+                                <i class="fa-solid fa-screwdriver-wrench"></i>
+                                <h4>No Job Selected</h4>
+                                <p>Select an active ticket from the dispatch queue to begin updates, log actions, and record resolution details.</p>
+                            </div>
+                        </div>
+
+                        <div class="widget-card glass-panel hide" id="tech-action-panel-active">
+                            <h3>Work Order Controller</h3>
+                            <hr class="card-divider">
+                            <div class="active-job-details">
+                                <h4 id="active-job-title">AC Leaking in Room 102</h4>
+                                <span class="badge badge-warning" id="active-job-status">Under Inspection</span>
+                            </div>
+                            
+                            <div class="active-job-specs">
+                                <div><strong>Asset ID:</strong> <span id="active-job-asset-code">ASSET-004</span></div>
+                                <div><strong>Location:</strong> <span id="active-job-location">Gulshan - Room 102</span></div>
+                                <div><strong>Dispatch Notes:</strong> <p id="active-job-dispatch-notes" class="dispatch-notes-p">Dispatch instructions from Admin will appear here.</p></div>
+                            </div>
+
+                            <form id="tech-resolution-form">
+                                <input type="hidden" id="active-job-issue-id">
+                                
+                                <div class="form-group">
+                                    <label>Action & Status Lifecycle</label>
+                                    <div class="status-button-toggle">
+                                        <button type="button" class="btn btn-outline tech-status-btn" data-status="Under Inspection" id="status-btn-inspect">
+                                            <i class="fa-solid fa-magnifying-glass"></i> Inspecting
+                                        </button>
+                                        <button type="button" class="btn btn-outline tech-status-btn" data-status="Under Maintenance" id="status-btn-maintain">
+                                            <i class="fa-solid fa-tools"></i> Repairing
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="tech-notes">Maintenance Action Notes</label>
+                                    <textarea id="tech-notes" rows="3" placeholder="Describe the physical status, diagnosed failure, and work done..." required></textarea>
+                                </div>
+
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="tech-parts">Parts Replaced / Used</label>
+                                        <input type="text" id="tech-parts" placeholder="e.g., Capacitors, drain hose">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="tech-cost">Material Cost (PKR)</label>
+                                        <input type="number" id="tech-cost" placeholder="0" min="0">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="tech-evidence-upload">Repair Evidence (Photo)</label>
+                                    <input type="file" id="tech-evidence-upload" accept="image/*">
+                                    <small class="text-muted">Optional: Upload before/after repair photo</small>
+                                </div>
+
+                                <button type="submit" class="btn btn-success btn-block mt-4">
+                                    <i class="fa-solid fa-circle-check"></i> Finalize and Resolve Issue
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 8. TECHNICIAN RESOLVED LOGS -->
+                <section id="tech-completed" class="content-section hide">
+                    <div class="widget-card glass-panel">
+                        <div class="widget-header">
+                            <h3>My Resolved Jobs History</h3>
+                        </div>
+                        <div class="table-container">
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Asset Code</th>
+                                        <th>Location</th>
+                                        <th>Notes</th>
+                                        <th>Cost</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tech-resolved-history-list">
+                                    <!-- Dynamic logs -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 9. PUBLIC REPORTER / MOBILE SIMULATOR -->
+                <section id="reporter-view" class="content-section hide">
+                    <div class="mobile-sim-layout">
+                        <div class="mobile-sim-intro">
+                            <h3>QR Code Scanner Simulation</h3>
+                            <p>This panel demonstrates how the public/student reporter view operates on mobile devices when scanning an asset's unique QR code.</p>
+                            <div class="steps-flow">
+                                <div class="step-circle"><span class="num">1</span> <span class="lbl">Select Asset / QR Scan</span></div>
+                                <div class="arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                                <div class="step-circle"><span class="num">2</span> <span class="lbl">AI Triages Input</span></div>
+                                <div class="arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                                <div class="step-circle"><span class="num">3</span> <span class="lbl">Ticket Logged</span></div>
+                            </div>
+                            <div class="alert-box alert-info mt-4">
+                                <i class="fa-solid fa-info-circle"></i>
+                                <span>Choosing an asset in the phone simulator mimics a high-resolution QR scanner immediately pulling up asset specs.</span>
+                            </div>
+                        </div>
+
+                        <!-- MOBILE PHONE DEVICE FRAME -->
+                        <div class="mobile-phone-frame">
+                            <div class="phone-notch"></div>
+                            <div class="phone-screen">
+                                <div class="phone-header">
+                                    <img src="https://saylaniwelfare.com/static/media/logo_saylaniwelfare.22bf68db.png" alt="SMIT" class="phone-smit-logo" onerror="this.src='https://www.saylanimit.com/assets/logo-b94f1c50.png';">
+                                    <div class="phone-title-group">
+                                        <h4>MaintainIQ Portal</h4>
+                                        <span>SMIT Public Reporter</span>
+                                    </div>
+                                    <div class="phone-signal-status">
+                                        <i class="fa-solid fa-signal"></i>
+                                        <i class="fa-solid fa-wifi"></i>
+                                        <span>5G</span>
+                                    </div>
+                                </div>
+
+                                <div class="phone-body">
+                                    <!-- Dynamic State 1: Scan / Selection -->
+                                    <div id="phone-state-scan" class="phone-state active-state">
+                                        <div class="qr-camera-placeholder">
+                                            <div class="qr-scan-lens animate-scan"></div>
+                                            <i class="fa-solid fa-qrcode qr-large-icon"></i>
+                                            <p>Scanning Area Active</p>
+                                        </div>
+
+                                        <div class="scanner-dropdown-wrapper">
+                                            <label for="sim-asset-qr-select">Simulate Scanning Asset QR</label>
+                                            <select id="sim-asset-qr-select" class="phone-select">
+                                                <option value="" disabled selected>-- Select an Asset to Scan --</option>
+                                                <!-- Preloaded CCTV Assets (1-10) -->
+                                                <optgroup label="CCTV Cameras" id="phone-optgroup-cctv">
+                                                    <!-- Dynamic insertion of CCTV cameras -->
+                                                </optgroup>
+                                                <!-- Preloaded AC Assets (1-10) -->
+                                                <optgroup label="Air Conditioners" id="phone-optgroup-hvac">
+                                                    <!-- Dynamic insertion of ACs -->
+                                                </optgroup>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- Dynamic State 2: Asset Info & Issue Report -->
+                                    <div id="phone-state-report" class="phone-state hide">
+                                        <button class="phone-back-btn" id="phone-cancel-report-btn">
+                                            <i class="fa-solid fa-chevron-left"></i> Rescan another QR
+                                        </button>
+                                        
+                                        <!-- Asset Safe Specs Card -->
+                                        <div class="phone-asset-spec-card">
+                                            <div class="spec-header-phone">
+                                                <h4 id="phone-asset-title-lbl">Camera 03</h4>
+                                                <span class="status-pill status-operational" id="phone-asset-status-lbl">Operational</span>
+                                            </div>
+                                            <div class="spec-detail-line">
+                                                <span>Location:</span>
+                                                <strong id="phone-asset-location-lbl">Main Lab - Gulshan</strong>
+                                            </div>
+                                            <div class="spec-detail-line">
+                                                <span>Asset ID:</span>
+                                                <strong id="phone-asset-code-lbl">ASSET-CCTV-03</strong>
+                                            </div>
+                                        </div>
+
+                                        <!-- Reporting Form with AI triage simulation -->
+                                        <form id="phone-complaint-form" class="phone-form mt-3">
+                                            <input type="hidden" id="phone-asset-id-val">
+                                            
+                                            <div class="phone-form-group">
+                                                <label for="reporter-name">Your Name</label>
+                                                <input type="text" id="reporter-name" class="phone-input" placeholder="e.g., student name / faculty" required>
+                                            </div>
+
+                                            <div class="phone-form-group">
+                                                <label for="phone-issue-title">Describe Problem Title</label>
+                                                <input type="text" id="phone-issue-title" class="phone-input" placeholder="e.g., AC not blowing cold air" required>
+                                            </div>
+
+                                            <div class="phone-form-group">
+                                                <label for="phone-issue-desc">Provide Details</label>
+                                                <textarea id="phone-issue-desc" class="phone-input" rows="3" placeholder="Tell us what is happening..." required></textarea>
+                                            </div>
+
+                                            <div class="phone-form-group">
+                                                <label for="phone-evidence-upload">Attach Evidence (Photo)</label>
+                                                <input type="file" id="phone-evidence-upload" class="phone-input" accept="image/*">
+                                                <small class="text-muted">Optional: Upload a photo of the issue</small>
+                                            </div>
+
+                                            <!-- AI TRIAGE AUTO-FILL RESPONSE -->
+                                            <div class="phone-ai-feedback-container hide" id="phone-ai-feedback">
+                                                <div class="phone-ai-title"><i class="fa-solid fa-brain"></i> AI Assist Triaged Feedback</div>
+                                                <div class="phone-ai-triage-pills">
+                                                    <div class="triage-pill">Category: <strong id="phone-triage-category">HVAC</strong></div>
+                                                    <div class="triage-pill">Priority: <strong id="phone-triage-priority">Medium</strong></div>
+                                                </div>
+                                                <div class="triage-diagnostic">
+                                                    <strong>Pre-Diagnostic Recommendation:</strong>
+                                                    <p id="phone-triage-diagnostic-lbl">Ensure that remote is set to cooling mode and check circuit breakers.</p>
+                                                </div>
+                                            </div>
+
+                                            <button type="submit" class="btn btn-primary btn-block phone-btn-submit">
+                                                <i class="fa-solid fa-paper-plane"></i> Submit Complaint
+                                            </button>
+                                        </form>
+                                    </div>
+
+                                    <!-- Dynamic State 3: Success Screen -->
+                                    <div id="phone-state-success" class="phone-state hide text-center">
+                                        <div class="success-icon-phone"><i class="fa-solid fa-circle-check"></i></div>
+                                        <h3>Complaint Filed</h3>
+                                        <p>Your issue has been successfully registered. The SMIT maintenance department has received the request, and MaintainIQ AI has routed the diagnostic orders.</p>
+                                        <div class="ticket-receipt-card">
+                                            <div>Ticket Code: <strong id="phone-success-ticket-code">#TKT-4929</strong></div>
+                                            <div>Asset: <span id="phone-success-asset">Camera 03</span></div>
+                                            <div>Priority Assigned: <span id="phone-success-priority" class="text-danger">HIGH</span></div>
+                                        </div>
+                                        <button class="btn btn-outline mt-4" id="phone-reset-btn">
+                                            <i class="fa-solid fa-rotate-left"></i> Report New Asset Issue
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL 1: REGISTER ASSET -->
+    <div id="register-asset-modal" class="modal-wrapper hide">
+        <div class="modal-card glass-panel">
+            <div class="modal-header">
+                <h3>Register Campus Asset</h3>
+                <button class="modal-close-btn" id="close-register-asset-modal-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="register-asset-form">
+                <div class="form-group">
+                    <label for="new-asset-type">Asset Category</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-tags"></i>
+                        <select id="new-asset-type" required>
+                            <option value="cctv">CCTV Surveillance Camera</option>
+                            <option value="hvac">Air Conditioning Unit (AC)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="new-asset-name">Asset Name/Label</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-signature"></i>
+                        <input type="text" id="new-asset-name" placeholder="e.g., AC 11 - Admin Block" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="new-asset-campus">Campus Location</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-building"></i>
+                        <select id="new-asset-campus" required>
+                            <option value="main">SMIT Main Campus</option>
+                            <option value="gulshan">SMIT Gulshan Campus</option>
+                            <option value="nazimabad">SMIT Nazimabad Campus</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="new-asset-room">Specific Room / Area</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <input type="text" id="new-asset-room" placeholder="e.g., Lab 03, Corridors" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="new-asset-vendor">Vendor Details / Specs</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-sheet-plastic"></i>
+                        <input type="text" id="new-asset-vendor" placeholder="e.g., Haier 1.5 Ton, Hikvision 4MP">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block mt-4">
+                    <i class="fa-solid fa-plus-circle"></i> Create Asset Identity
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: QR & HISTORY VIEW -->
+    <div id="qr-history-modal" class="modal-wrapper hide">
+        <div class="modal-card modal-lg glass-panel">
+            <div class="modal-header">
+                <h3>Asset Digital Identity</h3>
+                <button class="modal-close-btn" id="close-qr-history-modal-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <div class="qr-history-layout">
+                <!-- Left panel: QR Identity details -->
+                <div class="qr-panel-details">
+                    <div class="qr-code-box">
+                        <!-- Simulated QR Code -->
+                        <div id="simulated-qr-svg-holder">
+                            <!-- SVG generated QR design -->
+                        </div>
+                        <p class="qr-code-caption" id="qr-modal-caption">ASSET-001</p>
+                        <div class="mt-2">
+                            <label class="text-xs text-muted">Public Asset Link:</label>
+                            <div class="input-with-icon" style="font-size:0.75rem;">
+                                <input type="text" id="qr-modal-public-link" readonly class="text-xs" style="background:var(--bg-secondary);border:1px solid var(--border-color);padding:6px 8px;border-radius:6px;width:100%;">
+                                <button class="btn btn-sm btn-outline" id="copy-public-link-btn" style="margin-top:4px;width:100%;"><i class="fa-solid fa-copy"></i> Copy Link</button>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline btn-block mt-2" onclick="window.print()">
+                        <i class="fa-solid fa-print"></i> Print QR Label
+                    </button>
+                    
+                    <div class="card-info-pane mt-4">
+                        <h4 id="qr-modal-name">Camera 01</h4>
+                        <span class="status-pill status-operational" id="qr-modal-status">Operational</span>
+                        <div class="mt-2 text-sm">
+                            <div><strong>Campus:</strong> <span id="qr-modal-campus">Gulshan</span></div>
+                            <div><strong>Room:</strong> <span id="qr-modal-room">Room 102</span></div>
+                            <div><strong>Registered:</strong> <span id="qr-modal-reg-date">2026-07-11</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right panel: Timeline of actions/changes -->
+                <div class="history-timeline-panel">
+                    <h3>Lifecycle & Maintenance Log</h3>
+                    <div class="timeline-container" id="qr-modal-timeline">
+                        <!-- Dynamic list of updates (issue registered, inspection, resolved, etc.) -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaintainIQ | Asset Details</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        .public-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .public-header img { height: 50px; margin-bottom: 8px; }
+        .public-header h1 { font-size: 1.5rem; color: #38bdf8; }
+        .public-header p { color: #94a3b8; font-size: 0.85rem; }
+        .asset-card {
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 16px;
+            padding: 28px;
+            max-width: 500px;
+            width: 100%;
+            backdrop-filter: blur(10px);
+        }
+        .asset-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .asset-title-row h2 { font-size: 1.2rem; }
+        .status-pill {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .status-operational { background: rgba(34,197,94,0.15); color: #22c55e; }
+        .status-faulty { background: rgba(239,68,68,0.15); color: #ef4444; }
+        .status-maintenance { background: rgba(234,179,8,0.15); color: #eab308; }
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(148,163,184,0.1);
+        }
+        .spec-row:last-child { border-bottom: none; }
+        .spec-label { color: #94a3b8; font-size: 0.85rem; }
+        .spec-value { font-weight: 600; font-size: 0.9rem; }
+        .report-btn {
+            display: block;
+            width: 100%;
+            margin-top: 24px;
+            padding: 14px;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .report-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(59,130,246,0.3); }
+        .timeline-section { margin-top: 24px; }
+        .timeline-section h3 { font-size: 1rem; margin-bottom: 12px; color: #38bdf8; }
+        .timeline-item {
+            display: flex;
+            gap: 12px;
+            padding: 10px 0;
+            border-left: 2px solid rgba(56,189,248,0.3);
+            padding-left: 16px;
+            margin-bottom: 8px;
+        }
+        .timeline-item .time { font-size: 0.75rem; color: #64748b; min-width: 80px; }
+        .timeline-item .action { font-size: 0.85rem; }
+        .not-found {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .not-found i { font-size: 3rem; color: #ef4444; margin-bottom: 16px; }
+        .not-found h2 { margin-bottom: 8px; }
+        .not-found p { color: #94a3b8; }
+        /* Report Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-box {
+            background: #1e293b;
+            border: 1px solid rgba(56,189,248,0.3);
+            border-radius: 16px;
+            padding: 28px;
+            max-width: 450px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-box h3 { margin-bottom: 16px; }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; margin-bottom: 4px; font-size: 0.85rem; color: #94a3b8; }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: #e2e8f0;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.9rem;
+        }
+        .form-group input:focus, .form-group textarea:focus { border-color: #3b82f6; outline: none; }
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            margin-top: 8px;
+        }
+        .close-btn {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 1.2rem;
+            float: right;
+            cursor: pointer;
+        }
+        .ai-box {
+            background: rgba(56,189,248,0.08);
+            border: 1px solid rgba(56,189,248,0.2);
+            border-radius: 10px;
+            padding: 14px;
+            margin: 12px 0;
+        }
+        .ai-box h4 { font-size: 0.85rem; color: #38bdf8; margin-bottom: 8px; }
+        .ai-pill { display: inline-block; background: rgba(56,189,248,0.15); padding: 3px 10px; border-radius: 12px; font-size: 0.75rem; margin-right: 6px; margin-bottom: 4px; }
+        .success-screen { text-align: center; padding: 20px; }
+        .success-screen i { font-size: 3rem; color: #22c55e; margin-bottom: 12px; }
+        .success-screen h3 { margin-bottom: 8px; }
+        .success-screen p { color: #94a3b8; font-size: 0.9rem; margin-bottom: 16px; }
+        .ticket-card { background: #0f172a; border-radius: 8px; padding: 12px; margin: 12px 0; font-size: 0.85rem; }
+        .reset-btn { background: none; border: 1px solid #334155; color: #94a3b8; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-family: 'Outfit'; }
+    </style>
+</head>
+<body>
+    <div class="public-header">
+        <img src="https://saylaniwelfare.com/static/media/logo_saylaniwelfare.22bf68db.png" alt="SMIT" onerror="this.src='https://www.saylanimit.com/assets/logo-b94f1c50.png';">
+        <h1>MaintainIQ</h1>
+        <p>SMIT Public Asset Portal</p>
+    </div>
+
+    <div id="asset-content">
+        <!-- Filled by JS -->
+    </div>
+
+    <!-- Report Issue Modal -->
+    <div class="modal-overlay" id="report-modal">
+        <div class="modal-box">
+            <button class="close-btn" id="close-report-modal"><i class="fa-solid fa-xmark"></i></button>
+            <h3><i class="fa-solid fa-triangle-exclamation"></i> Report an Issue</h3>
+            <form id="public-report-form">
+                <input type="hidden" id="pub-asset-id">
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" id="pub-reporter-name" placeholder="e.g., Student Name" required>
+                </div>
+                <div class="form-group">
+                    <label>Issue Title</label>
+                    <input type="text" id="pub-issue-title" placeholder="e.g., Camera not working" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="pub-issue-desc" rows="3" placeholder="Describe the problem..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Attach Evidence (Photo)</label>
+                    <input type="file" id="pub-evidence-upload" accept="image/*">
+                </div>
+
+                <div class="ai-box" id="pub-ai-box" style="display:none;">
+                    <h4><i class="fa-solid fa-brain"></i> AI Triage Assessment</h4>
+                    <div>
+                        <span class="ai-pill">Category: <strong id="pub-ai-category">General</strong></span>
+                        <span class="ai-pill">Priority: <strong id="pub-ai-priority">Low</strong></span>
+                    </div>
+                    <p style="margin-top:8px;font-size:0.85rem;color:#94a3b8;" id="pub-ai-diagnostic"></p>
+                </div>
+
+                <button type="submit" class="submit-btn"><i class="fa-solid fa-paper-plane"></i> Submit Issue</button>
+            </form>
+
+            <div class="success-screen" id="pub-success-screen" style="display:none;">
+                <i class="fa-solid fa-circle-check"></i>
+                <h3>Issue Reported!</h3>
+                <p>Your complaint has been registered. The maintenance team will be notified.</p>
+                <div class="ticket-card">
+                    <div>Ticket: <strong id="pub-ticket-code">#TKT-0000</strong></div>
+                    <div>Asset: <span id="pub-success-asset"></span></div>
+                    <div>Priority: <span id="pub-success-priority" style="color:#ef4444;font-weight:700;"></span></div>
+                </div>
+                <button class="reset-btn" id="pub-report-another"><i class="fa-solid fa-rotate-left"></i> Report Another Issue</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        // Get asset ID from URL
+        const params = new URLSearchParams(window.location.search);
+        const assetId = params.get('id');
+
+        if (!assetId) {
+            document.getElementById('asset-content').innerHTML = `
+                <div class="asset-card not-found">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <h2>Asset Not Found</h2>
+                    <p>No asset ID provided. Please scan a valid QR code.</p>
+                </div>
+            `;
+            return;
+        }
+
+        // Load assets from localStorage
+        const assets = JSON.parse(localStorage.getItem('smit_assets') || '[]');
+        const logs = JSON.parse(localStorage.getItem('smit_logs') || '[]');
+        const asset = assets.find(a => a.id === assetId);
+
+        if (!asset) {
+            document.getElementById('asset-content').innerHTML = `
+                <div class="asset-card not-found">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <h2>Asset Not Found</h2>
+                    <p>This asset does not exist in the system.</p>
+                </div>
+            `;
+            return;
+        }
+
+        // Render asset details
+        const assetLogs = logs.filter(l => l.assetId === asset.id).slice(0, 10);
+
+        document.getElementById('asset-content').innerHTML = `
+            <div class="asset-card">
+                <div class="asset-title-row">
+                    <h2>${asset.name}</h2>
+                    <span class="status-pill status-${asset.status}">${asset.status}</span>
+                </div>
+                <div class="spec-row"><span class="spec-label">Asset Code</span><span class="spec-value">${asset.code}</span></div>
+                <div class="spec-row"><span class="spec-label">Category</span><span class="spec-value">${asset.type === 'cctv' ? 'CCTV Camera' : 'Air Conditioner'}</span></div>
+                <div class="spec-row"><span class="spec-label">Location</span><span class="spec-value">${asset.location}</span></div>
+                <div class="spec-row"><span class="spec-label">Room / Area</span><span class="spec-value">${asset.room || 'N/A'}</span></div>
+                <div class="spec-row"><span class="spec-label">Registered</span><span class="spec-value">${asset.registeredAt}</span></div>
+                <div class="spec-row"><span class="spec-label">Vendor / Specs</span><span class="spec-value">${asset.vendor || 'N/A'}</span></div>
+
+                <button class="report-btn" id="open-report-btn"><i class="fa-solid fa-flag"></i> Report an Issue</button>
+
+                <div class="timeline-section">
+                    <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Activity</h3>
+                    ${assetLogs.length > 0 ? assetLogs.map(log => `
+                        <div class="timeline-item">
+                            <span class="time">${log.timestamp}</span>
+                            <span class="action"><strong>${log.action}</strong> - ${log.details}</span>
+                        </div>
+                    `).join('') : '<p style="color:#64748b;font-size:0.85rem;">No activity recorded yet.</p>'}
+                </div>
+            </div>
+        `;
+
+        // Report Modal Logic
+        const reportModal = document.getElementById('report-modal');
+        const reportForm = document.getElementById('public-report-form');
+        const pubAiBox = document.getElementById('pub-ai-box');
+
+        document.getElementById('open-report-btn').addEventListener('click', () => {
+            reportModal.classList.add('active');
+            document.getElementById('pub-asset-id').value = asset.id;
+        });
+
+        document.getElementById('close-report-modal').addEventListener('click', () => {
+            reportModal.classList.remove('active');
+        });
+
+        // AI Triage
+        const titleInput = document.getElementById('pub-issue-title');
+        const descInput = document.getElementById('pub-issue-desc');
+
+        function runAiTriage() {
+            const text = (titleInput.value + ' ' + descInput.value).toLowerCase();
+            const hvacKw = ['leak', 'water', 'cool', 'hot', 'temperature', 'fan', 'noise', 'gas', 'filter'];
+            const cctvKw = ['black', 'feed', 'blur', 'screen', 'camera', 'dark', 'offline', 'lens'];
+
+            let isHvac = hvacKw.some(k => text.includes(k));
+            let isCctv = cctvKw.some(k => text.includes(k));
+
+            let cat = 'General', pri = 'Low', diag = 'Standard inspection required.';
+
+            if (isHvac) {
+                cat = 'HVAC';
+                pri = (text.includes('leak') || text.includes('water') || text.includes('hot')) ? 'High' : 'Medium';
+                diag = pri === 'High' ? 'Leakage/thermal anomaly detected. Immediate drain and condenser check recommended.' : 'Low airflow detected. Check filters and remote settings.';
+            } else if (isCctv) {
+                cat = 'Security';
+                pri = (text.includes('black') || text.includes('offline')) ? 'Critical' : 'Medium';
+                diag = pri === 'Critical' ? 'Signal blackout. Check PoE switches and RJ45 connections.' : 'Lens issue detected. Verify brackets and clean lens.';
+            }
+
+            if (text.length > 5) {
+                pubAiBox.style.display = 'block';
+                document.getElementById('pub-ai-category').textContent = cat;
+                document.getElementById('pub-ai-priority').textContent = pri;
+                document.getElementById('pub-ai-diagnostic').textContent = diag;
+            } else {
+                pubAiBox.style.display = 'none';
+            }
+        }
+
+        titleInput.addEventListener('input', runAiTriage);
+        descInput.addEventListener('input', runAiTriage);
+
+        // Submit Issue
+        reportForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const issues = JSON.parse(localStorage.getItem('smit_issues') || '[]');
+            const allAssets = JSON.parse(localStorage.getItem('smit_assets') || '[]');
+            const allLogs = JSON.parse(localStorage.getItem('smit_logs') || '[]');
+
+            const text = (titleInput.value + ' ' + descInput.value).toLowerCase();
+            const hvacKw = ['leak', 'water', 'cool', 'hot', 'temperature', 'fan', 'noise', 'gas', 'filter'];
+            const cctvKw = ['black', 'feed', 'blur', 'screen', 'camera', 'dark', 'offline', 'lens'];
+            let cat = 'General', pri = 'Low';
+            if (hvacKw.some(k => text.includes(k))) { cat = 'HVAC'; pri = (text.includes('leak') || text.includes('water')) ? 'High' : 'Medium'; }
+            else if (cctvKw.some(k => text.includes(k))) { cat = 'Security'; pri = (text.includes('black') || text.includes('offline')) ? 'Critical' : 'Medium'; }
+
+            const newIssue = {
+                id: 'issue-' + Math.floor(Math.random() * 10000000),
+                assetId: asset.id,
+                title: titleInput.value.trim(),
+                description: descInput.value.trim(),
+                category: cat,
+                priority: pri,
+                status: 'Pending Assignment',
+                assignedTo: '',
+                reportedBy: document.getElementById('pub-reporter-name').value.trim(),
+                reportedAt: new Date().toISOString().split('T')[0] + ' ' + new Date().toTimeString().split(' ')[0].substring(0, 5),
+                resolvedAt: '', techNotes: '', partsReplaced: '', cost: 0,
+                evidenceUrl: ''
+            };
+
+            // Handle evidence upload as base64
+            const fileInput = document.getElementById('pub-evidence-upload');
+            if (fileInput.files.length > 0) {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    newIssue.evidenceUrl = ev.target.result;
+                    finishSubmit(newIssue, issues, allAssets, allLogs);
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                finishSubmit(newIssue, issues, allAssets, allLogs);
+            }
+        });
+
+        function finishSubmit(newIssue, issues, allAssets, allLogs) {
+            issues.push(newIssue);
+            localStorage.setItem('smit_issues', JSON.stringify(issues));
+
+            // Update asset status
+            const aIdx = allAssets.findIndex(a => a.id === newIssue.assetId);
+            if (aIdx >= 0) {
+                allAssets[aIdx].status = 'faulty';
+                localStorage.setItem('smit_assets', JSON.stringify(allAssets));
+            }
+
+            // Add log
+            const now = new Date();
+            allLogs.unshift({
+                id: 'log-' + Math.floor(Math.random() * 10000000),
+                assetId: newIssue.assetId,
+                timestamp: now.toISOString().split('T')[0] + ' ' + now.toTimeString().split(' ')[0].substring(0, 5),
+                action: 'Issue Reported',
+                details: 'Issue registered by public reporter: ' + newIssue.title,
+                user: newIssue.reportedBy
+            });
+            localStorage.setItem('smit_logs', JSON.stringify(allLogs));
+
+            // Show success
+            reportForm.style.display = 'none';
+            document.querySelector('.ai-box')?.style && (pubAiBox.style.display = 'none');
+            document.getElementById('pub-success-screen').style.display = 'block';
+            document.getElementById('pub-ticket-code').textContent = '#TKT-' + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('pub-success-asset').textContent = asset.name;
+            document.getElementById('pub-success-priority').textContent = newIssue.priority;
+        }
+
+        document.getElementById('pub-report-another').addEventListener('click', () => {
+            reportForm.reset();
+            reportForm.style.display = 'block';
+            document.getElementById('pub-success-screen').style.display = 'none';
+            pubAiBox.style.display = 'none';
+        });
+    })();
+    </script>
+</body>
+</html>
